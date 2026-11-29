@@ -1,0 +1,306 @@
+/* ==========================================================
+   VISPĀRĒJIE IESTATĪJUMI VISAI LAPAI
+   ========================================================== */
+
+/*
+    Simbols * nozīmē "visi elementi". Pārlūkiem pēc noklusējuma ir savas atstarpes (margin) un iekšējās malas (padding), tāpēc tās noņemam.
+
+    box-sizing: border-box nozīmē, ka elementa norādītais platums un augstums jau ietver border un padding. Tas palīdz precīzāk kontrolēt izmērus.
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*
+    Body ir visa lapas redzamā daļa.
+
+    font-family nosaka izmantoto fontu. Ja Arial nav pieejams, tiks izmantots jebkurš sans-serif fonts.
+
+    background-color nosaka visas lapas fona krāsu. color nosaka teksta krāsu.
+
+    padding izveido brīvu vietu starp lapas malu un saturu.
+*/
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    padding: 20px;
+}
+
+/*
+    VIRSRAKSTS (H1) STILS.
+
+    text-align: center novieto virsrakstu centrā.
+
+    margin-bottom izveido atstarpi zem virsraksta.
+*/
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
+/* ==========================================================
+   VADĪBAS PANELIS (BONUS UZDEVUMA DAĻA)
+   ========================================================== */
+
+/*
+    Šajā konteinerī atrodas:
+
+    - Start ievade
+    - End ievade
+    - Fizz ievade
+    - Buzz ievade
+    - Generate poga
+    - Clear poga
+
+    display: flex izvieto elementus vienā rindā.
+
+    flex-wrap: wrap ļauj elementiem pāriet nākamajā rindā, ja nepietiek vietas.
+
+    gap pievieno atstarpi starp elementiem.
+
+    justify-content: center novieto elementus centrā horizontāli.
+
+    align-items: center novieto elementus centrā vertikāli.
+*/
+.navContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    justify-content: center;
+    align-items: center;
+
+    background-color: white;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    margin-bottom: 20px;
+
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/*
+    STILS VISIEM IEVADES LAUKIEM.
+
+    width nosaka vienādu platumu.
+
+    padding veido atstarpi starp tekstu un lauka malām.
+
+    text-align: center novieto ievadīto skaitli centrā.
+*/
+input {
+    width: 120px;
+    padding: 8px;
+    text-align: center;
+}
+
+/*
+    STILS VISĀM POGĀM.
+
+    padding padara pogas lielākas un ērtāk nospiežamas.
+
+    border: none noņem noklusējuma apmali.
+
+    border-radius noapaļo stūrus.
+
+    cursor: pointer parāda "rokas" kursoru, kad pele atrodas virs pogas.
+
+    background-color nosaka pogas krāsu.
+
+    color nosaka teksta krāsu.
+*/
+button {
+    padding: 8px 15px;
+
+    border: none;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    background-color: #2d89ef;
+
+    color: white;
+}
+
+/*
+    HOVER EFEKTS.
+
+    Kad lietotājs uzbrauc ar peli uz pogas, krāsa kļūst tumšāka.
+*/
+button:hover {
+    background-color: #1e5fab;
+}
+
+
+/* ==========================================================
+   FIZZBUZZ REŽĢIS
+   ========================================================== */
+
+/*
+    ŠIS IR GALVENAIS KONTEINERIS.
+
+    JavaScript šeit pievienos visus div elementus (myid1 līdz myid100).
+
+    display: grid pārvērš konteineru par režģi.
+*/
+#container {
+    display: grid;
+
+    /*
+       auto-fit automātiski aprēķina, cik kolonnas var ievietot lapā.
+
+       minmax(120px, 1fr)
+
+       - minimālais kartītes platums ir 120px
+       - maksimāli tā aizņem pieejamo vietu
+
+       Rezultātā:
+
+       Mazs ekrāns: 1-2 kolonnas
+
+       Planšete: 4-5 kolonnas
+
+       Dators: 8-10 kolonnas
+    */
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+
+    /*Atstarpe starp kastītēm.*/
+    gap: 10px;
+}
+
+
+/* ==========================================================
+   KOPĪGS STILS VISĀM KARTĪTĒM
+   ========================================================== */
+
+/*
+    Šīs īpašības ir vienādas visām klasēm:
+
+    .num
+    .fizz
+    .buzz
+    .fizzbuzz
+
+    Tāpēc tās rakstām vienā vietā, nevis atkārtojam četras reizes.
+*/
+.num,
+.fizz,
+.buzz,
+.fizzbuzz {
+
+    /* Vienāds augstums visām kastītēm.*/
+    height: 100px;
+
+    /* display:flex ļauj vienkārši centrēt tekstu.*/
+    display: flex;
+
+    /*Horizontālā centrēšana.*/
+    justify-content: center;
+
+    /*Vertikālā centrēšana.*/
+    align-items: center;
+
+    /*Teksta lielums.*/
+    font-size: 1.2rem;
+
+    /*Treknraksts.*/
+    font-weight: bold;
+
+    /* Noapaļoti stūri kastītēm.*/
+    border-radius: 8px;
+
+    /*Gaiši pelēka apmale.*/
+    border: 1px solid #ccc;
+
+    /*Nodrošina gludu animāciju, kad kartīte palielinās hover laikā.*/
+    transition: transform 0.3s;
+}
+
+/*
+    HOVER EFEKTS.
+
+    Kartīte kļūst par 3% lielāka, kad pele atrodas virs tās.
+*/
+.num:hover,
+.fizz:hover,
+.buzz:hover,
+.fizzbuzz:hover {
+    transform: scale(1.03);
+}
+
+
+/* ==========================================================
+   KRĀSAS KLASĒM
+   ========================================================== */
+
+/* Skaitļi, kas NEDALĀS ne ar 3, ne ar 5.*/
+.num {
+    background-color: #dbeafe;
+}
+
+/*Skaitļi, kas dalās ar 3.*/
+.fizz {
+    background-color: #fecaca;
+}
+
+/*Skaitļi, kas dalās ar 5.*/
+.buzz {
+    background-color: #fde68a;
+}
+
+/*Skaitļi, kas dalās gan ar 3, gan ar 5.*/
+.fizzbuzz {
+    background-color: #bbf7d0;
+}
+
+
+/* ==========================================================
+   MOBILĀS IERĪCES
+   ========================================================== */
+
+/*Šie noteikumi stājas spēkā, ja ekrāna platums ir 600px vai mazāks.*/
+@media (max-width: 600px) {
+
+    /*Mobilajā telefonā izmantojam tikai vienu kolonnu.*/
+    #container {
+        grid-template-columns: 1fr;
+    }
+
+    /*Nedaudz mazāks kartīšu augstums, lai tās aizņemtu mazāk vietas.*/
+    .num,
+    .fizz,
+    .buzz,
+    .fizzbuzz {
+        height: 80px;
+    }
+
+    /*Vadības panelis pāriet no rindas uz kolonnu. Nozīmē, ka Flexbox elementi vairs netiek izvietoti horizontāli vienā rindā, bet vertikāli viens zem otra.*/
+    .navContainer {
+        flex-direction: column;
+    }
+}
+
+
+/* ==========================================================
+   ŠPIKS PREZENTĒŠANAI
+
+1)display: grid - veido režģi kartīšu izvietošanai.
+
+2)grid-template-columns: repeat(auto-fit, minmax(120px,1fr)) - automātiski pielāgo kolonnu skaitu ekrāna izmēram.
+
+3)display:flex + justify-content:center + align-items:center - novieto tekstu precīzi kartītes centrā.
+
+4)Četras klases (.num, .fizz, .buzz, .fizzbuzz) - nepieciešamas, jo uzdevums prasa 4 dažādus CSS stilus.
+
+5)@media (max-width:600px) - padara lapu piemērotu mobilajiem telefoniem.
+
+6)SVARĪGĀKĀ CSS RINDA - grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); - jo tieši tā izpilda prasību, ka izkārtojums pielāgojas dažādiem ekrāna izmēriem.
+
+   ========================================================== */

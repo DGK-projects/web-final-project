@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<!-- Norāda pārlūkam, ka tiek izmantots HTML5.-->
+<html lang="en">
+
+<head>
+
+    <!--Izmantoto simbolu kodēšana. UTF-8 atbalsta latviešu burtus.-->
+    <meta charset="UTF-8">
+
+    <!-- Nodrošina pareizu attēlošanu telefonos un citās ierīcēs.-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--Nosaukums, kas redzams pārlūka cilnē.-->
+    <title>FizzBuzz Generator</title>
+
+    <!-- Pievieno ārējo CSS failu. Šajā failā glabājas visi mājaslapas stili.-->
+    <link rel="stylesheet" href="project style.css">
+
+</head>
+
+<body>
+
+    <!-- Galvenais virsraksts ko lietotājs redzēs lapas augšpusē.-->
+    <h1>FizzBuzz Generator</h1>
+
+    <!-- BONUS DAĻAS vadības panelis. Šeit atrodas visi ievades lauki un pogas.-->
+    <div class="navContainer">
+
+        <!--Sākuma skaitlis no kura sākt ģenerēšanu.-->
+        <label for="startValue">Start:</label>
+        <input type="number" id="startValue" value="1">
+
+        <!--Beigu skaitlis līdz kuram ģenerē.-->
+        <label for="endValue">End:</label>
+        <input type="number" id="endValue" value="100">
+
+        <!-- Izveido ievades lauku skaitlim, kur lietotājs var norādīt, ar kuru skaitli jāpārbauda Fizz nosacījums. Fizz dalāmības skaitlis. Noklusējuma vērtība = 3.-->
+        <label for="fizzValue">Fizz:</label>
+        <input type="number" id="fizzValue" value="3">
+
+        <!--Izveido ievades lauku skaitlim, kur lietotājs var norādīt, ar kuru skaitli jāpārbauda Buzz nosacījums. Buzz dalāmības skaitlis. Noklusējuma vērtība = 5.-->
+        <label for="buzzValue">Buzz:</label>
+        <input type="number" id="buzzValue" value="5">
+
+        <!--Poga, kas palaiž ģenerēšanu. -->
+        <button id="generateBtn">Generate</button>
+
+        <!--Poga, kas izdzēš rezultātus.-->
+        <button id="clearBtn">Clear</button>
+
+    </div>
+
+    <!--Galvenais konteiners kur JavaScript ievietos visus izveidotos div elementus, piemēram, FizzBuzz rezultātus..-->
+    <main id="container"></main>
+
+    <script>
+
+        /*
+        ==================================================
+        GALVENĀ FIZZBUZZ FUNKCIJA
+        ==================================================
+
+        Šī funkcija:
+
+        1. Nolasa ievades laukus
+        2. Izveido nepieciešamos div elementus
+        3. Piešķir katram id
+        4. Pievieno CSS klasi
+        5. Ievieto tekstu
+        6. Parāda rezultātu lapā
+        */
+        function generateFizzBuzz() {
+
+            /*Nolasa Start lauka vērtību. Number() pārveido tekstu par skaitli.*/
+            const start =
+                Number(document.getElementById("startValue").value);
+
+            /* Nolasa End lauka vērtību.*/
+            const end =
+                Number(document.getElementById("endValue").value);
+
+            /*Nolasa Fizz vērtību.*/
+            const fizz =
+                Number(document.getElementById("fizzValue").value);
+
+            /*Nolasa Buzz vērtību.*/
+            const buzz =
+                Number(document.getElementById("buzzValue").value);
+
+            /*Atrod galveno konteineri, kurā ievietos rezultātus.*/
+            const container =
+                document.getElementById("container");
+
+            /*Notīra visus iepriekš ģenerētos elementus citādi ar katru Generate klikšķi vecie elementi paliktu ekrānā.*/
+            container.innerHTML = "";
+
+            /*Cikls kurā iet cauri visiem skaitļiem no Start līdz End.*/
+            for (let i = start; i <= end; i++) {
+
+                /*Izveido jaunu div elementu.*/
+                const div =
+                    document.createElement("div");
+
+                /*Uzdevums pieprasa unikālus id:
+
+                    myid1
+                    myid2
+                    myid3
+                    ...
+
+                    Tāpēc pievienojam i vērtību.*/
+                div.id = "myid" + i;
+
+                /*Pārbauda vai skaitlis dalās gan ar fizz, gan ar buzz.*/
+                if (i % fizz === 0 && i % buzz === 0) {
+
+                    /*Piešķir CSS klasi.*/
+                    div.className = "fizzbuzz";
+
+                    /*Ieraksts kastītē.*/
+                    div.innerText = "FizzBuzz";
+                }
+
+                /*Ja dalās tikai ar fizz.*/
+                else if (i % fizz === 0) {
+
+                    div.className = "fizz";
+
+                    div.innerText = "Fizz";
+                }
+
+                /* Ja dalās tikai ar buzz.*/
+                else if (i % buzz === 0) {
+
+                    div.className = "buzz";
+
+                    div.innerText = "Buzz";
+                }
+
+                /* Ja nedalās ne ar fizz, ne ar buzz.*/
+                else {
+
+                    div.className = "num";
+
+                    div.innerText = i;
+                }
+
+                /* Pievieno izveidoto div elementu konteineram (container) HTML lapā.*/
+                container.appendChild(div);
+            }
+        }
+
+        /*
+        ==================================================
+        GENERATE POGA
+        ==================================================
+         Skatās vai lietotājs nospiež Generate pogu. Ja nospiež, izsauc generateFizzBuzz(). */
+        document
+            .getElementById("generateBtn")
+            .addEventListener("click", generateFizzBuzz);
+
+
+        /*
+        ==================================================
+        CLEAR POGA
+        ==================================================
+        Skatās vai lietotājs nospiež Clear pogu.*/
+        document
+            .getElementById("clearBtn")
+            .addEventListener("click", function () {
+
+                /*Izdzēš visus rezultātus.*/
+                document.getElementById("container").innerHTML = "";
+
+            });
+
+        /*
+        ==================================================
+        LAPAS PALAIŠANA
+        ==================================================
+        Tiklīdz lapa tiek atvērta, uzreiz tiek izveidots FizzBuzz 1-100. Citādi ekrāns sākumā būtu tukšs.*/
+        generateFizzBuzz();
+
+    </script>
+
+</body>
+</html>
+
+/*
+    ==================================================
+    ŠPIKS PREZENTĒŠANAI
+1)Kas ir document.getElementById()?
+Atrod HTML elementu pēc tā id.
+
+2)Kas ir createElement("div")?
+Izveido jaunu <div> elementu ar JavaScript.
+
+3)Kas ir appendChild()?
+Pievieno izveidoto elementu lapā.
+
+4)Ko dara %?
+Pārbauda atlikumu pēc dalīšanas. Ja atlikums ir 0, tad skaitlis dalās bez atlikuma.
+
+5)Kāpēc vispirms pārbauda FizzBuzz? if (i % fizz === 0 && i % buzz === 0)
+Jo 15 dalās gan ar 3, gan ar 5. Ja vispirms pārbaudītu tikai 3, tad 15 kļūtu par "Fizz", nevis "FizzBuzz". Tas ir viens no biežākajiem jautājumiem FizzBuzz prezentācijās.
+    ==================================================
+    */
