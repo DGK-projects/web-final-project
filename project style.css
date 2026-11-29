@@ -2,11 +2,6 @@
    VISPĀRĒJIE IESTATĪJUMI VISAI LAPAI
    ========================================================== */
 
-/*
-    Simbols * nozīmē "visi elementi". Pārlūkiem pēc noklusējuma ir savas atstarpes (margin) un iekšējās malas (padding), tāpēc tās noņemam.
-
-    box-sizing: border-box nozīmē, ka elementa norādītais platums un augstums jau ietver border un padding. Tas palīdz precīzāk kontrolēt izmērus.
-*/
 * {
     margin: 0;
     padding: 0;
@@ -14,8 +9,6 @@
 }
 
 /*
-    Body ir visa lapas redzamā daļa.
-
     font-family nosaka izmantoto fontu. Ja Arial nav pieejams, tiks izmantots jebkurš sans-serif fonts.
 
     background-color nosaka visas lapas fona krāsu. color nosaka teksta krāsu.
@@ -286,21 +279,5 @@ button:hover {
         flex-direction: column;
     }
 }
-
-
-/* ==========================================================
-   ŠPIKS PREZENTĒŠANAI
-
-1)display: grid - veido režģi kartīšu izvietošanai.
-
-2)grid-template-columns: repeat(auto-fit, minmax(120px,1fr)) - automātiski pielāgo kolonnu skaitu ekrāna izmēram.
-
-3)display:flex + justify-content:center + align-items:center - novieto tekstu precīzi kartītes centrā.
-
-4)Četras klases (.num, .fizz, .buzz, .fizzbuzz) - nepieciešamas, jo uzdevums prasa 4 dažādus CSS stilus.
-
-5)@media (max-width:600px) - padara lapu piemērotu mobilajiem telefoniem.
-
-6)SVARĪGĀKĀ CSS RINDA - grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); - jo tieši tā izpilda prasību, ka izkārtojums pielāgojas dažādiem ekrāna izmēriem.
 
    ========================================================== */
