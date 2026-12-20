@@ -1,0 +1,411 @@
+/* ==========================================================
+   VISPĀRĒJIE IESTATĪJUMI VISAI LAPAI
+   GENERAL SETTINGS FOR THE ENTIRE PAGE
+   ========================================================== */
+
+/* LV: Noņem noklusējuma atstarpes un nodrošina, ka
+       elementu izmēros tiek iekļauts padding un border.
+
+   EN: Removes default margins and padding and ensures
+       that padding and borders are included in element sizes. */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/*
+   LV:
+   font-family nosaka izmantoto fontu.
+
+   background-color nosaka visas lapas fona krāsu.
+   color nosaka teksta krāsu.
+   padding izveido brīvu vietu starp lapas malu un saturu.
+
+   EN:
+   font-family defines the font used on the webpage.
+
+   background-color defines the page background color.
+   color defines the text color.
+   padding creates space between the page edges and its content.
+*/
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F5F3FF;
+    color: #1F2937;
+    padding: 20px;
+}
+
+
+/*
+   LV: VIRSRAKSTA (H1) STILS.
+      
+   EN: HEADING (H1) STYLE.
+      */
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
+/* ==========================================================
+   VADĪBAS PANELIS (BONUS UZDEVUMA DAĻA)
+   CONTROL PANEL (BONUS SECTION)
+   ========================================================== */
+
+.navContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    justify-content: center;
+    align-items: center;
+
+    background-color: #FFFFFF;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    margin-bottom: 20px;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+
+/*
+   LV: STILS VISIEM IEVADES LAUKIEM.
+       
+   EN: STYLE FOR ALL INPUT FIELDS.
+      */
+
+input {
+    width: 120px;
+    padding: 8px;
+    text-align: center;
+}
+
+
+/*
+   LV: STILS VISĀM POGĀM.
+      
+   EN: STYLE FOR ALL BUTTONS.
+*/
+
+button {
+    padding: 8px 15px;
+
+    border: none;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    background-color: #7C3AED;
+
+    color: white;
+}
+
+
+/*
+   LV: HOVER EFEKTS.
+       Kad pele atrodas virs pogas, tās krāsa kļūst tumšāka.
+
+   EN: HOVER EFFECT.
+       When the mouse is over a button, its color becomes darker.
+*/
+
+button:hover {
+    background-color: #5B21B6;
+}
+
+
+/* ==========================================================
+   FIZZBUZZ REŽĢIS
+   FIZZBUZZ GRID
+   ========================================================== */
+
+#container {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+
+    gap: 10px;
+}
+
+
+/* ==========================================================
+   KOPĪGS STILS VISĀM KARTĪTĒM
+   COMMON STYLE FOR ALL CARDS
+   ========================================================== */
+
+.num,
+.fizz,
+.buzz,
+.fizzbuzz {
+
+    height: 100px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 1.2rem;
+
+    font-weight: bold;
+
+    border-radius: 8px;
+
+    border: 1px solid #ccc;
+
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+
+/*
+   LV: HOVER EFEKTS.
+
+       Kartīte kļūst par 5% lielāka, kad pele atrodas virs tās.
+       Papildus parādās ēna, kas rada paceltas kartītes efektu.
+
+   EN: HOVER EFFECT.
+
+       The card becomes 5% larger when the mouse is over it.
+       A shadow also appears, creating a raised card effect.
+*/
+
+.num:hover,
+.fizz:hover,
+.buzz:hover,
+.fizzbuzz:hover {
+    transform: scale(1.05);
+
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ==========================================================
+   KRĀSAS KLASĒM
+   COLORS FOR FIZZBUZZ CLASSES
+   ========================================================== */
+
+
+/*
+   LV: Skaitļi, kas nedalās ne ar Fizz, ne ar Buzz vērtību.
+       Spilgti gaiši zila krāsa.
+
+   EN: Numbers that are not divisible by either Fizz or Buzz.
+       Bright light blue color.
+*/
+
+.num {
+    background-color: #93C5FD;
+}
+
+
+/*
+   LV: Skaitļi, kas dalās tikai ar Fizz vērtību.
+       Koraļļu rozā krāsa.
+
+   EN: Numbers that are divisible only by the Fizz value.
+       Coral pink color.
+*/
+
+.fizz {
+    background-color: #FDA4AF;
+}
+
+
+/*
+   LV: Skaitļi, kas dalās tikai ar Buzz vērtību.
+       Spilgti dzeltena krāsa.
+
+   EN: Numbers that are divisible only by the Buzz value.
+       Bright yellow color.
+*/
+
+.buzz {
+    background-color: #FDE047;
+}
+
+
+/*
+   LV: Skaitļi, kas dalās gan ar Fizz, gan ar Buzz vērtību.
+       Spilgti zaļa krāsa.
+
+   EN: Numbers that are divisible by both Fizz and Buzz values.
+       Bright green color.
+*/
+
+.fizzbuzz {
+    background-color: #86EFAC;
+}
+
+
+/* ==========================================================
+   MOBILĀS IERĪCES
+   MOBILE DEVICES
+   ========================================================== */
+
+/*
+   LV:
+   Šie noteikumi stājas spēkā, ja ekrāna platums
+   ir 600px vai mazāks.
+
+   EN:
+   These rules apply when the screen width
+   is 600px or smaller.
+*/
+
+@media (max-width: 600px) {
+
+    /*
+       LV: Mobilajā telefonā izmantojam tikai vienu kolonnu.
+       EN: On mobile devices, only one column is used.
+    */
+
+    #container {
+        grid-template-columns: 1fr;
+    }
+
+
+    /*
+       LV: Nedaudz mazāks kartīšu augstums,
+           lai tās aizņemtu mazāk vietas.
+
+       EN: The cards have a smaller height
+           to take up less space.
+    */
+
+    .num,
+    .fizz,
+    .buzz,
+    .fizzbuzz {
+        height: 80px;
+    }
+
+
+    /*
+       LV: Vadības panelis pāriet no rindas uz kolonnu.
+           Flexbox elementi tiek izvietoti vertikāli
+           viens zem otra.
+
+       EN: The control panel changes from a row to a column.
+           Flexbox elements are arranged vertically,
+           one below another.
+    */
+
+    .navContainer {
+        flex-direction: column;
+    }
+}
+
+/* ==========================================================
+   CONFETTI EFFECT/KONFETI EFEKTS
+   ========================================================== */
+
+/*
+   LV:
+   Konteiners, kurā atrodas visas konfeti daļiņas.
+
+   EN:
+   Container for all confetti particles.
+*/
+
+#confettiContainer {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 9999;
+}
+
+
+/* ==========================================================
+   CONFETTI PARTICLES/KONFETI DAĻIŅAS
+   ========================================================== */
+
+/*
+   LV:
+   Nosaka katras konfeti daļiņas izskatu.
+
+   EN:
+   Defines the appearance of each confetti particle.
+*/
+
+.confetti {
+
+    position: absolute;
+
+    top: -20px;
+
+    width: 10px;
+    height: 10px;
+
+    opacity: 1;
+
+    border-radius: 2px;
+
+    animation-name: confettiFall;
+
+    animation-timing-function: linear;
+
+    animation-fill-mode: forwards;
+}
+
+
+/* ==========================================================
+   CONFETTI ANIMATION/KONFETI ANIMĀCIJA
+   ========================================================== */
+
+/*
+   LV:
+   @keyframes nosaka animācijas kustību.
+
+   EN:
+   @keyframes defines the animation movement.
+
+*/
+
+@keyframes confettiFall {
+
+    0% {
+
+        transform: translateY(0) rotate(0deg);
+
+        opacity: 1;
+    }
+
+    50% {
+
+        transform: translateY(50vh)
+                   translateX(40px)
+                   rotate(360deg);
+
+        opacity: 1;
+    }
+
+    100% {
+
+        transform: translateY(110vh)
+                   translateX(-40px)
+                   rotate(720deg);
+
+        opacity: 0;
+    }
+}
