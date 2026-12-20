@@ -1,6 +1,13 @@
 /* ==========================================================
    VISPĀRĒJIE IESTATĪJUMI VISAI LAPAI
+   GENERAL SETTINGS FOR THE ENTIRE PAGE
    ========================================================== */
+
+/* LV: Noņem noklusējuma atstarpes un nodrošina, ka
+       elementu izmēros tiek iekļauts padding un border.
+
+   EN: Removes default margins and padding and ensures
+       that padding and borders are included in element sizes. */
 
 * {
     margin: 0;
@@ -8,27 +15,37 @@
     box-sizing: border-box;
 }
 
+
 /*
-    font-family nosaka izmantoto fontu. Ja Arial nav pieejams, tiks izmantots jebkurš sans-serif fonts.
+   LV:
+   font-family nosaka izmantoto fontu.
 
-    background-color nosaka visas lapas fona krāsu. color nosaka teksta krāsu.
+   background-color nosaka visas lapas fona krāsu.
+   color nosaka teksta krāsu.
+   padding izveido brīvu vietu starp lapas malu un saturu.
 
-    padding izveido brīvu vietu starp lapas malu un saturu.
+   EN:
+   font-family defines the font used on the webpage.
+
+   background-color defines the page background color.
+   color defines the text color.
+   padding creates space between the page edges and its content.
 */
+
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-    color: #333;
+    background-color: #F5F3FF;
+    color: #1F2937;
     padding: 20px;
 }
 
+
 /*
-    VIRSRAKSTS (H1) STILS.
+   LV: VIRSRAKSTA (H1) STILS.
+      
+   EN: HEADING (H1) STYLE.
+      */
 
-    text-align: center novieto virsrakstu centrā.
-
-    margin-bottom izveido atstarpi zem virsraksta.
-*/
 h1 {
     text-align: center;
     margin-bottom: 20px;
@@ -37,28 +54,9 @@ h1 {
 
 /* ==========================================================
    VADĪBAS PANELIS (BONUS UZDEVUMA DAĻA)
+   CONTROL PANEL (BONUS SECTION)
    ========================================================== */
 
-/*
-    Šajā konteinerī atrodas:
-
-    - Start ievade
-    - End ievade
-    - Fizz ievade
-    - Buzz ievade
-    - Generate poga
-    - Clear poga
-
-    display: flex izvieto elementus vienā rindā.
-
-    flex-wrap: wrap ļauj elementiem pāriet nākamajā rindā, ja nepietiek vietas.
-
-    gap pievieno atstarpi starp elementiem.
-
-    justify-content: center novieto elementus centrā horizontāli.
-
-    align-items: center novieto elementus centrā vertikāli.
-*/
 .navContainer {
     display: flex;
     flex-wrap: wrap;
@@ -67,7 +65,7 @@ h1 {
     justify-content: center;
     align-items: center;
 
-    background-color: white;
+    background-color: #FFFFFF;
 
     padding: 15px;
 
@@ -75,39 +73,29 @@ h1 {
 
     margin-bottom: 20px;
 
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
+
 /*
-    STILS VISIEM IEVADES LAUKIEM.
+   LV: STILS VISIEM IEVADES LAUKIEM.
+       
+   EN: STYLE FOR ALL INPUT FIELDS.
+      */
 
-    width nosaka vienādu platumu.
-
-    padding veido atstarpi starp tekstu un lauka malām.
-
-    text-align: center novieto ievadīto skaitli centrā.
-*/
 input {
     width: 120px;
     padding: 8px;
     text-align: center;
 }
 
+
 /*
-    STILS VISĀM POGĀM.
-
-    padding padara pogas lielākas un ērtāk nospiežamas.
-
-    border: none noņem noklusējuma apmali.
-
-    border-radius noapaļo stūrus.
-
-    cursor: pointer parāda "rokas" kursoru, kad pele atrodas virs pogas.
-
-    background-color nosaka pogas krāsu.
-
-    color nosaka teksta krāsu.
+   LV: STILS VISĀM POGĀM.
+      
+   EN: STYLE FOR ALL BUTTONS.
 */
+
 button {
     padding: 8px 15px;
 
@@ -117,156 +105,186 @@ button {
 
     cursor: pointer;
 
-    background-color: #2d89ef;
+    background-color: #7C3AED;
 
     color: white;
 }
 
-/*
-    HOVER EFEKTS.
 
-    Kad lietotājs uzbrauc ar peli uz pogas, krāsa kļūst tumšāka.
+/*
+   LV: HOVER EFEKTS.
+       Kad pele atrodas virs pogas, tās krāsa kļūst tumšāka.
+
+   EN: HOVER EFFECT.
+       When the mouse is over a button, its color becomes darker.
 */
+
 button:hover {
-    background-color: #1e5fab;
+    background-color: #5B21B6;
 }
 
 
 /* ==========================================================
    FIZZBUZZ REŽĢIS
+   FIZZBUZZ GRID
    ========================================================== */
 
-/*
-    ŠIS IR GALVENAIS KONTEINERIS.
-
-    JavaScript šeit pievienos visus div elementus (myid1 līdz myid100).
-
-    display: grid pārvērš konteineru par režģi.
-*/
 #container {
     display: grid;
 
-    /*
-       auto-fit automātiski aprēķina, cik kolonnas var ievietot lapā.
-
-       minmax(120px, 1fr)
-
-       - minimālais kartītes platums ir 120px
-       - maksimāli tā aizņem pieejamo vietu
-
-       Rezultātā:
-
-       Mazs ekrāns: 1-2 kolonnas
-
-       Planšete: 4-5 kolonnas
-
-       Dators: 8-10 kolonnas
-    */
     grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
 
-    /*Atstarpe starp kastītēm.*/
     gap: 10px;
 }
 
 
 /* ==========================================================
    KOPĪGS STILS VISĀM KARTĪTĒM
+   COMMON STYLE FOR ALL CARDS
    ========================================================== */
 
 /*
-    Šīs īpašības ir vienādas visām klasēm:
 
-    .num
-    .fizz
-    .buzz
-    .fizzbuzz
-
-    Tāpēc tās rakstām vienā vietā, nevis atkārtojam četras reizes.
-*/
 .num,
 .fizz,
 .buzz,
 .fizzbuzz {
 
-    /* Vienāds augstums visām kastītēm.*/
     height: 100px;
 
-    /* display:flex ļauj vienkārši centrēt tekstu.*/
     display: flex;
 
-    /*Horizontālā centrēšana.*/
     justify-content: center;
 
-    /*Vertikālā centrēšana.*/
     align-items: center;
 
-    /*Teksta lielums.*/
     font-size: 1.2rem;
 
-    /*Treknraksts.*/
     font-weight: bold;
 
-    /* Noapaļoti stūri kastītēm.*/
     border-radius: 8px;
 
-    /*Gaiši pelēka apmale.*/
     border: 1px solid #ccc;
 
-    /*Nodrošina gludu animāciju, kad kartīte palielinās hover laikā.*/
-    transition: transform 0.3s;
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
-/*
-    HOVER EFEKTS.
 
-    Kartīte kļūst par 3% lielāka, kad pele atrodas virs tās.
+/*
+   LV: HOVER EFEKTS.
+
+       Kartīte kļūst par 5% lielāka, kad pele atrodas virs tās.
+       Papildus parādās ēna, kas rada paceltas kartītes efektu.
+
+   EN: HOVER EFFECT.
+
+       The card becomes 5% larger when the mouse is over it.
+       A shadow also appears, creating a raised card effect.
 */
+
 .num:hover,
 .fizz:hover,
 .buzz:hover,
 .fizzbuzz:hover {
-    transform: scale(1.03);
+    transform: scale(1.05);
+
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
 }
 
 
 /* ==========================================================
    KRĀSAS KLASĒM
+   COLORS FOR FIZZBUZZ CLASSES
    ========================================================== */
 
-/* Skaitļi, kas NEDALĀS ne ar 3, ne ar 5.*/
+
+/*
+   LV: Skaitļi, kas nedalās ne ar Fizz, ne ar Buzz vērtību.
+       Spilgti gaiši zila krāsa.
+
+   EN: Numbers that are not divisible by either Fizz or Buzz.
+       Bright light blue color.
+*/
+
 .num {
-    background-color: #dbeafe;
+    background-color: #93C5FD;
 }
 
-/*Skaitļi, kas dalās ar 3.*/
+
+/*
+   LV: Skaitļi, kas dalās tikai ar Fizz vērtību.
+       Koraļļu rozā krāsa.
+
+   EN: Numbers that are divisible only by the Fizz value.
+       Coral pink color.
+*/
+
 .fizz {
-    background-color: #fecaca;
+    background-color: #FDA4AF;
 }
 
-/*Skaitļi, kas dalās ar 5.*/
+
+/*
+   LV: Skaitļi, kas dalās tikai ar Buzz vērtību.
+       Spilgti dzeltena krāsa.
+
+   EN: Numbers that are divisible only by the Buzz value.
+       Bright yellow color.
+*/
+
 .buzz {
-    background-color: #fde68a;
+    background-color: #FDE047;
 }
 
-/*Skaitļi, kas dalās gan ar 3, gan ar 5.*/
+
+/*
+   LV: Skaitļi, kas dalās gan ar Fizz, gan ar Buzz vērtību.
+       Spilgti zaļa krāsa.
+
+   EN: Numbers that are divisible by both Fizz and Buzz values.
+       Bright green color.
+*/
+
 .fizzbuzz {
-    background-color: #bbf7d0;
+    background-color: #86EFAC;
 }
 
 
 /* ==========================================================
    MOBILĀS IERĪCES
+   MOBILE DEVICES
    ========================================================== */
 
-/*Šie noteikumi stājas spēkā, ja ekrāna platums ir 600px vai mazāks.*/
+/*
+   LV:
+   Šie noteikumi stājas spēkā, ja ekrāna platums
+   ir 600px vai mazāks.
+
+   EN:
+   These rules apply when the screen width
+   is 600px or smaller.
+*/
+
 @media (max-width: 600px) {
 
-    /*Mobilajā telefonā izmantojam tikai vienu kolonnu.*/
+    /*
+       LV: Mobilajā telefonā izmantojam tikai vienu kolonnu.
+       EN: On mobile devices, only one column is used.
+    */
+
     #container {
         grid-template-columns: 1fr;
     }
 
-    /*Nedaudz mazāks kartīšu augstums, lai tās aizņemtu mazāk vietas.*/
+
+    /*
+       LV: Nedaudz mazāks kartīšu augstums,
+           lai tās aizņemtu mazāk vietas.
+
+       EN: The cards have a smaller height
+           to take up less space.
+    */
+
     .num,
     .fizz,
     .buzz,
@@ -274,10 +292,19 @@ button:hover {
         height: 80px;
     }
 
-    /*Vadības panelis pāriet no rindas uz kolonnu. Nozīmē, ka Flexbox elementi vairs netiek izvietoti horizontāli vienā rindā, bet vertikāli viens zem otra.*/
+
+    /*
+       LV: Vadības panelis pāriet no rindas uz kolonnu.
+           Flexbox elementi tiek izvietoti vertikāli
+           viens zem otra.
+
+       EN: The control panel changes from a row to a column.
+           Flexbox elements are arranged vertically,
+           one below another.
+    */
+
     .navContainer {
         flex-direction: column;
     }
 }
 
-   ========================================================== */
