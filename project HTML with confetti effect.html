@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <!--UTF-8 supports Latvian characters./UTF-8 atbalsta latviešu burtus.-->
+    <meta charset="UTF-8">
+
+    <!-- Ensures that the webpage is displayed correctly on phones and other devices./Nodrošina pareizu attēlošanu telefonos un citās ierīcēs.-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--The title displayed in the browser tab./Nosaukums, kas redzams pārlūka cilnē.-->
+    <title>FizzBuzz Generator</title>
+
+    <!-- Links an external CSS file. This file contains all the styles used on the webpage./Pievieno ārējo CSS failu. Šajā failā glabājas visi mājaslapas stili.-->
+    <link rel="stylesheet" href="project style confetti.css">
+
+</head>
+
+<body>
+
+    <!-- The main heading that the user sees at the top of the webpage./Galvenais virsraksts ko lietotājs redzēs lapas augšpusē.-->
+    <h1>FizzBuzz Generator</h1>
+
+    <!-- BONUS SECTION control panel. It contains all input fields and buttons./BONUS DAĻAS vadības panelis. Šeit atrodas visi ievades lauki un pogas.-->
+    <div class="navContainer">
+
+        <!--The starting number from which the generation begins./Sākuma skaitlis no kura sākt ģenerēšanu.-->
+        <label for="startValue">Start:</label>
+        <input type="number" id="startValue" value="1">
+
+        <!--The ending number at which the generation stops./Beigu skaitlis līdz kuram ģenerē.-->
+        <label for="endValue">End:</label>
+        <input type="number" id="endValue" value="100">
+
+        <!-- Creates an input field where the user can enter the number used to check the Fizz condition. This is the Fizz divisor. The default value is 3.
+        Izveido ievades lauku skaitlim, kur lietotājs var norādīt, ar kuru skaitli jāpārbauda Fizz nosacījums. Fizz dalāmības skaitlis. Noklusējuma vērtība = 3.-->
+        <label for="fizzValue">Fizz:</label>
+        <input type="number" id="fizzValue" value="3">
+
+        <!--Creates an input field where the user can enter the number used to check the Buzz condition. This is the Buzz divisor. The default value is 5.
+        Izveido ievades lauku skaitlim, kur lietotājs var norādīt, ar kuru skaitli jāpārbauda Buzz nosacījums. Buzz dalāmības skaitlis. Noklusējuma vērtība = 5.-->
+        <label for="buzzValue">Buzz:</label>
+        <input type="number" id="buzzValue" value="5">
+
+        <!--A button that starts the generation process./Poga, kas palaiž ģenerēšanu. -->
+        <button id="generateBtn">Generate</button>
+
+        <!--A button that clears the generated results./Poga, kas izdzēš rezultātus.-->
+        <button id="clearBtn">Clear</button>
+
+    </div>
+
+    <!--The main container where JavaScript will insert all created div elements, such as the FizzBuzz results./Galvenais konteiners kur JavaScript ievietos visus izveidotos div elementus, piemēram, FizzBuzz rezultātus..-->
+    <main id="container"></main>
+    <!-- JAUNS: Konteiners, kurā JavaScript ievietos konfeti daļiņas. -->
+<div id="confettiContainer" aria-hidden="true"></div>
+
+    <script>
+
+          /*
+        ==================================================
+        MAIN FIZZBUZZ FUNCTION/GALVENĀ FIZZBUZZ FUNKCIJA
+        ==================================================
+        EN: This function:
+
+        1. Reads the input field values.
+        2. Creates the required div elements.
+        3. Assigns an ID to each element.
+        4. Adds a CSS class.
+        5. Inserts text into each element.
+        6. Displays the results on the webpage.
+        
+        LV: Šī funkcija:
+
+        1. Nolasa ievades laukus
+        2. Izveido nepieciešamos div elementus
+        3. Piešķir katram id
+        4. Pievieno CSS klasi
+        5. Ievieto tekstu
+        6. Parāda rezultātu lapā
+        */
+        function generateFizzBuzz() {
+
+            /*Reads the value from the Start input field. Number() converts the input value from text into a number./Nolasa Start lauka vērtību. Number() pārveido tekstu par skaitli.*/
+            const start =
+                Number(document.getElementById("startValue").value);
+
+            /* Reads the value from the End input field./Nolasa End lauka vērtību.*/
+            const end =
+                Number(document.getElementById("endValue").value);
+
+            /*Reads the Fizz value from the input field./Nolasa Fizz vērtību.*/
+            const fizz =
+                Number(document.getElementById("fizzValue").value);
+
+            /*Reads the Buzz value from the input field./Nolasa Buzz vērtību.*/
+            const buzz =
+                Number(document.getElementById("buzzValue").value);
+
+            /*Finds the main container where the results will be inserted./Atrod galveno konteineri, kurā ievietos rezultātus.*/
+            const container =
+                document.getElementById("container");
+
+            /*Removes all previously generated elements. Otherwise, the old elements would remain on the screen every time the Generate button is clicked./Notīra visus iepriekš ģenerētos elementus citādi ar katru Generate klikšķi vecie elementi paliktu ekrānā.*/
+            container.innerHTML = "";
+
+            /*A loop that goes through all numbers from Start to End./Cikls kurā iet cauri visiem skaitļiem no Start līdz End.*/
+            for (let i = start; i <= end; i++) {
+
+                /*Creates a new div element./Izveido jaunu div elementu.*/
+                const div =
+                    document.createElement("div");
+
+                /*EN: The assignment requires unique IDs:
+
+                       myid1
+                       myid2
+                       myid3
+                       ...
+
+                       Therefore, the value of i is added to "myid"
+                       
+                 LV: Uzdevums prasa unikālus id:
+
+                    myid1
+                    myid2
+                    myid3
+                    ...
+
+                    Tāpēc pievieno i vērtību.*/
+                div.id = "myid" + i;
+
+                /*Checks whether the number is divisible by both fizz and buzz./Pārbauda vai skaitlis dalās gan ar fizz, gan ar buzz.*/
+                if (i % fizz === 0 && i % buzz === 0) {
+
+                    /*Assigns a CSS class to the div element./Piešķir CSS klasi.*/
+                    div.className = "fizzbuzz";
+
+                    /*Inserts text into the box./Ieraksts kastītē.*/
+                    div.innerText = "FizzBuzz";
+                }
+
+                /*If the number is divisible by fizz but not by buzz./Ja dalās tikai ar fizz.*/
+                else if (i % fizz === 0) {
+
+                    div.className = "fizz";
+
+                    div.innerText = "Fizz";
+                }
+
+                /* If the number is divisible by buzz but not by fizz./Ja dalās tikai ar buzz.*/
+                else if (i % buzz === 0) {
+
+                    div.className = "buzz";
+
+                    div.innerText = "Buzz";
+                }
+
+                /*  If the number is divisible by neither fizz nor buzz./Ja nedalās ne ar fizz, ne ar buzz.*/
+                else {
+
+                    div.className = "num";
+
+                    div.innerText = i;
+                }
+
+                /* Adds the newly created div element to the container on the HTML webpage./Pievieno izveidoto div elementu konteineram (container) HTML lapā.*/
+                container.appendChild(div);
+            }
+        }
+
+       
+        /*
+        ==================================================
+        CONFETTI FUNCTION/KONFETI FUNKCIJA
+        ==================================================
+
+        EN:
+        This function creates 150 colorful confetti particles.
+        Each particle receives a random color, position,
+        size and animation duration.
+
+        LV:
+        Šī funkcija izveido 150 krāsainas konfeti daļiņas.
+        Katrai daļiņai tiek piešķirta nejauša krāsa,
+        pozīcija, izmērs un animācijas ilgums.
+        */
+
+        function launchConfetti() {
+
+            /*Finds the confetti container./Atrod konfeti konteineru.*/
+            const confettiContainer =
+                document.getElementById("confettiContainer");
+
+            /*Removes previous confetti./Izdzēš iepriekšējos konfeti.*/
+            confettiContainer.innerHTML = "";
+
+            /*Defines confetti colors./Nosaka konfeti krāsas.*/
+            const colors = [
+                "#7C3AED",
+                "#FDA4AF",
+                "#FDE047",
+                "#86EFAC",
+                "#93C5FD",
+                "#F472B6",
+                "#FB923C"
+            ];
+
+            /*Creates 150 particles./Izveido 150 daļiņas.*/
+            for (let i = 0; i < 150; i++) {
+
+                /*Creates a div element./Izveido div elementu.*/
+                const confetti =
+                    document.createElement("div");
+
+                /*Assigns a CSS class./Piešķir CSS klasi.*/
+                confetti.className = "confetti";
+
+                /*Selects a random color./Izvēlas nejaušu krāsu.*/
+                const randomColor =
+                    colors[Math.floor(Math.random() * colors.length)];
+
+                /*Generates a random horizontal position./Izveido nejaušu horizontālo pozīciju.*/
+                const randomPosition =
+                    Math.random() * 100;
+
+                /*Generates a random size./Izveido nejaušu izmēru.*/
+                const randomSize =
+                    Math.random() * 8 + 5;
+
+                /*Generates a random animation duration./Izveido nejaušu animācijas ilgumu.*/
+                const randomDuration =
+                    Math.random() * 2 + 2;
+
+                /*Generates a random animation delay./Izveido nejaušu animācijas aizkavi.*/
+                const randomDelay =
+                    Math.random() * 0.5;
+
+                /*Applies the random color./Pielieto nejaušo krāsu.*/
+                confetti.style.backgroundColor = randomColor;
+
+                /*Sets the horizontal position./Nosaka horizontālo pozīciju.*/
+                confetti.style.left = randomPosition + "%";
+
+                /*Sets the particle size./Nosaka daļiņas izmēru.*/
+                confetti.style.width = randomSize + "px";
+                confetti.style.height = randomSize + "px";
+
+                /*Sets animation duration./Nosaka animācijas ilgumu.*/
+                confetti.style.animationDuration =
+                    randomDuration + "s";
+
+                /*Sets animation delay./Nosaka animācijas aizkavi.*/
+                confetti.style.animationDelay =
+                    randomDelay + "s";
+
+                /*Adds the confetti to the container./Pievieno konfeti konteineram.*/
+                confettiContainer.appendChild(confetti);
+
+                /*Removes the particle after animation./Izdzēš daļiņu pēc animācijas.*/
+                confetti.addEventListener("animationend", function () {
+
+                    confetti.remove();
+
+                });
+            }
+        }
+
+
+        /*
+        ==================================================
+        CHANGED: GENERATE BUTTON/GENERATE POGA
+        ==================================================
+
+        EN:
+        Clicking Generate now runs two functions:
+        generateFizzBuzz() and launchConfetti().
+
+        LV:
+        Nospiežot Generate, tagad tiek izsauktas divas funkcijas:
+        generateFizzBuzz() un launchConfetti().
+        */
+
+        document
+            .getElementById("generateBtn")
+            .addEventListener("click", function () {
+
+                /*Generates FizzBuzz results./Ģenerē FizzBuzz rezultātus.*/
+                generateFizzBuzz();
+
+                /* Launches confetti./Palaiž konfeti.*/
+                launchConfetti();
+
+            });
+
+
+        /*
+        ==================================================
+        CHANGED: CLEAR BUTTON/CLEAR POGA
+        ==================================================
+        */
+
+        document
+            .getElementById("clearBtn")
+            .addEventListener("click", function () {
+
+                /*Removes generated results./Izdzēš ģenerētos rezultātus.*/
+                document.getElementById("container").innerHTML = "";
+
+                /* Removes confetti./Izdzēš konfeti.*/
+                document.getElementById("confettiContainer").innerHTML = "";
+
+            });
+        
+         /*
+        ==================================================
+        PAGE INITIALIZATION/LAPAS PALAIŠANA
+        ==================================================
+        As soon as the webpage is opened, FizzBuzz results for numbers 1-100 are generated automatically. Otherwise, the screen would initially be empty./Tiklīdz lapa tiek atvērta, uzreiz tiek izveidots FizzBuzz 1-100. Citādi ekrāns sākumā būtu tukšs.*/
+        generateFizzBuzz();
+
+    </script>
+
+</body>
+</html>
+
+/*
+    ==================================================
+    ŠPIKS PREZENTĒŠANAI
+1)Kas ir document.getElementById()?
+Atrod HTML elementu pēc tā id.
+
+2)Kas ir createElement("div")?
+Izveido jaunu <div> elementu ar JavaScript.
+
+3)Kas ir appendChild()?
+Pievieno izveidoto elementu lapā.
+
+4)Ko dara %?
+Pārbauda atlikumu pēc dalīšanas. Ja atlikums ir 0, tad skaitlis dalās bez atlikuma.
+
+5)Kāpēc vispirms pārbauda FizzBuzz? if (i % fizz === 0 && i % buzz === 0)
+Jo 15 dalās gan ar 3, gan ar 5. Ja vispirms pārbaudītu tikai 3, tad 15 kļūtu par "Fizz", nevis "FizzBuzz". Tas ir viens no biežākajiem jautājumiem FizzBuzz prezentācijās.
+    ==================================================
+    */
